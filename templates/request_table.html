@@ -1,0 +1,2 @@
+<div class="table-responsive"><table class="table"><tr><th>Request</th><th>Equipment</th><th>Priority</th><th>Status</th></tr>
+{% for r in items %}<tr><td><a href="{% url 'request_detail' r.pk %}">#{{r.pk}}</a></td><td>{{r.equipment}}</td><td><span class="pill {{r.priority}}">{{r.get_priority_display}}</span></td><td><span class="pill {{r.status}}">{{r.get_status_display}}</span></td></tr>{% empty %}<tr><td colspan="4">No requests found.</td></tr>{% endfor %}</table></div>

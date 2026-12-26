@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3">Technical manuals</h1>
+{% if user.is_admin %}<form method="post" enctype="multipart/form-data" class="card p-4 mb-3">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Upload and index</button></form>{% endif %}
+<form class="d-flex gap-2 mb-3"><input name="q" value="{{q}}" placeholder="Search by title"><button class="btn btn-primary">Search</button></form>
+<table class="table"><tr><th>Manual</th><th>Equipment</th><th>Uploaded</th></tr>{% for m in items %}<tr><td>{{m.title}}</td><td>{{m.equipment}}</td><td>{{m.created_at|date:"d M Y"}}</td></tr>{% empty %}<tr><td colspan="3">No manuals found.</td></tr>{% endfor %}</table>{% endblock %}
